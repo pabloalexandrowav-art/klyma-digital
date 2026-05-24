@@ -415,7 +415,7 @@
     /* ===================== STATS ===================== */
     #stats {
       padding: 5rem 0;
-      background: rgba(12,8,5,0.92);
+      background: rgba(6,4,2,0.62);
     }
 
     .stats-grid {
@@ -469,7 +469,7 @@
     /* ===================== SERVICES ===================== */
     #services {
       padding: 8rem 0;
-      background: rgba(6,4,2,0.58);
+      background: rgba(6,4,2,0.62);
     }
 
     .services-header {
@@ -575,7 +575,7 @@
     /* ===================== PROCESS ===================== */
     #process {
       padding: 8rem 0;
-      background: rgba(12,8,5,0.92);
+      background: rgba(6,4,2,0.62);
     }
 
     .process-wrap {
@@ -658,7 +658,7 @@
     /* ===================== WHY ===================== */
     #why {
       padding: 8rem 0;
-      background: rgba(6,4,2,0.58);
+      background: rgba(6,4,2,0.62);
     }
 
     .why-grid {
@@ -775,7 +775,7 @@
     /* ===================== PORTFOLIO ===================== */
     #portfolio {
       padding: 8rem 0;
-      background: rgba(12,8,5,0.92);
+      background: rgba(6,4,2,0.62);
     }
 
     .port-header {
@@ -867,7 +867,7 @@
     /* ===================== TESTIMONIALS ===================== */
     #testimonials {
       padding: 8rem 0;
-      background: rgba(6,4,2,0.58);
+      background: rgba(6,4,2,0.62);
     }
 
     .test-header {
@@ -953,7 +953,7 @@
     /* ===================== CTA ===================== */
     #cta {
       padding: 9rem 0;
-      background: var(--dark2);
+      background: rgba(6,4,2,0.62);
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -984,7 +984,7 @@
     /* ===================== CONTACT ===================== */
     #contact {
       padding: 8rem 0;
-      background: var(--dark);
+      background: rgba(6,4,2,0.62);
     }
 
     .contact-grid {
@@ -1187,6 +1187,7 @@
       nav { padding: 1.25rem 1.5rem; }
       nav.scrolled { padding: 0.875rem 1.5rem; }
       .nav-links { display: none; }
+      .hero-content { padding-top: 5rem; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .services-grid { grid-template-columns: 1fr; }
       .process-wrap { grid-template-columns: 1fr; }
@@ -1200,9 +1201,28 @@
       .footer-links { flex-wrap: wrap; justify-content: center; }
     }
 
+    /* Touch devices: hide custom cursor */
+    @media (hover: none) {
+      body { cursor: auto; }
+      .cursor, .cursor-follower { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      /* Stats: 1 columna para evitar texto cortado */
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-card { padding: 2.25rem 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left; }
+      .stat-num { font-size: clamp(2.5rem, 10vw, 3.5rem) !important; margin-bottom: 0; white-space: nowrap; }
+      .stat-lbl { flex: 1; font-size: 0.75rem; }
+      /* Form rows en 1 columna */
+      .form-row { grid-template-columns: 1fr; }
+      /* Reducir padding secciones */
+      #services, #process, #why, #portfolio, #testimonials, #contact { padding: 5rem 0; }
+      .services-header, .section-header { margin-bottom: 3rem; }
+      .svc-card { padding: 2.25rem 1.75rem; }
+    }
+
     @media (max-width: 520px) {
       .port-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
       .hero-ctas { flex-direction: column; align-items: center; }
       .container { padding: 0 1.25rem; }
     }
